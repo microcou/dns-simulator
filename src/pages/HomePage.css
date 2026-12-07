@@ -1,0 +1,18 @@
+.home-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 1em;
+	align-items: start;
+}
+
+.home-layout__column {
+	display: grid;
+	gap: 1em;
+	min-width: 0;
+}
+
+@media (max-width: 400px) {
+	.home-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
