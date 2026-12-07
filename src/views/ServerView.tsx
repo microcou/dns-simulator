@@ -1,4 +1,4 @@
-import { useServerStore } from "../store";
+import { useServerStore } from "../stores/store";
 import { ServerList } from "../components/ServerList"
 import { ServerEditor } from "../components/ServerEditor"
 

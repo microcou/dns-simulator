@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import { useNameStore } from "../store";
+import { useNameTreeStore, type NameTreeNode } from "../stores/nameTree";
 import { generateId, unsafeHash } from "../utils";
 
 const NameAsciiContext = createContext({
@@ -8,72 +8,7 @@ const NameAsciiContext = createContext({
 	colorSeed: generateId(8),
 });
 
-const domainNameTree = {
-	name: ".",
-	isZoneStart: true,
-	children: [
-		{ name: "com", isZoneStart: true },
-		{
-			name: "org",
-			isZoneStart: true,
-			children: [
-				{
-					name: "iut",
-					isZoneStart: true,
-					children: [
-						{ name: "www" },
-						{ name: "intranet" },
-						{
-							name: "rt",
-							isZoneStart: true,
-							children: [
-								{ name: "www", records: [{ type: "A", value: "127.0.0.1" }] },
-								{ name: "intranet" },
-								{
-									name: "tp1",
-									isZoneStart: true,
-									children: [{ name: "www" }, { name: "blog" }, { name: "mail" }],
-								},
-								{
-									name: "tp2",
-									isZoneStart: false,
-									children: [{ name: "www" }, { name: "blog" }, { name: "mail" }],
-								},
-							],
-						},
-						{
-							name: "blog",
-							records: [
-								{ type: "A", value: "127.0.0.1" },
-								{ type: "AAAA", value: "::1" },
-							],
-						},
-					],
-				},
-				{
-					name: "uga",
-					isZoneStart: true,
-					children: [{ name: "www" }, { name: "blog" }, { name: "mx" }],
-				},
-				{
-					name: "mit",
-					isZoneStart: true,
-					children: [{ name: "www" }, { name: "blog" }, { name: "mx" }],
-				},
-			],
-		},
-		{ name: "net", isZoneStart: true },
-	],
-};
-
-type DomainNameNode = {
-	name: string;
-	isZoneStart?: boolean;
-	children?: DomainNameNode[];
-	records?: { type: string; value: string }[];
-};
-
-function sortChildren(children: DomainNameNode[]) {
+function sortChildren(children: NameTreeNode[]) {
 	return [...children].sort(function (a, b) {
 		// if (a.isZoneStart && !b.isZoneStart) return 1;
 		// if (!a.isZoneStart && b.isZoneStart) return -1;
@@ -88,33 +23,14 @@ function sortChildren(children: DomainNameNode[]) {
 	});
 }
 
-function addChildren(
-	node: DomainNameNode,
-	targetName: string,
-	newChildren: DomainNameNode[],
-): DomainNameNode {
-	if (node.name === targetName) {
-		return { ...node, children: [...(node.children ?? []), ...newChildren] };
-	}
-	return node.children
-		? { ...node, children: node.children.map((c) => addChildren(c, targetName, newChildren)) }
-		: node;
-}
-
 export function NameAsciiView() {
-	const names = useNameStore((state) => state.names);
+	const tree = useNameTreeStore((state) => state.tree);
 
 	const [showRecords, setShowRecords] = useState(true);
 	const [showFullName, setShowFullName] = useState(true);
 	const [colorSeed, setColorSeed] = useState(() => generateId(8));
 
 	let level = 0;
-
-	const tree = addChildren(
-		domainNameTree,
-		"net",
-		names.map((name) => ({ name: name.name, isZoneStart: false })),
-	);
 
 	return (
 		<NameAsciiContext.Provider value={{ showRecords, showFullName, colorSeed }}>
@@ -163,7 +79,7 @@ function DomainNameNode({
 	parentZone,
 	parentDomainName,
 }: {
-	node: DomainNameNode;
+	node: NameTreeNode;
 	level: number;
 	parentZone: string;
 	parentDomainName: string;

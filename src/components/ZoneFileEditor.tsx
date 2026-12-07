@@ -1,4 +1,4 @@
-import { useServerStore, useZoneFileStore } from "../store";
+import { useServerStore, useZoneFileStore } from "../stores/store";
 
 export function ZoneFileEditor() {
 	const servers = useServerStore((state) => state.servers);

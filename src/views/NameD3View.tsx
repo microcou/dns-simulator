@@ -1,4 +1,4 @@
-import { useNameStore } from "../store";
+import { useNameStore } from "../stores/store";
 import Tree from "react-d3-tree";
 
 export function NameD3View() {

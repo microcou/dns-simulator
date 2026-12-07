@@ -1,4 +1,4 @@
-import { useZoneFileStore } from "../store";
+import { useZoneFileStore } from "../stores/store";
 import type { ZoneFile } from "../model";
 import { RecordEditor } from "./RecordEditor";
 import { RecordList } from "./RecordList";

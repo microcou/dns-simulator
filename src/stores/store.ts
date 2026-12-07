@@ -1,6 +1,6 @@
 import { create } from "zustand";
-import type { Name, Record, Server, ZoneFile } from "./model";
-import { generateId } from "./utils";
+import type { Name, Record, Server, ZoneFile } from "../model";
+import { generateId } from "../utils";
 
 interface NameStore {
 	names: Name[];
@@ -29,6 +29,19 @@ interface ZoneFileStore {
 
 const initialNames = ["lorem", "ipsum", "dolor"].map((name) => ({ id: generateId(32), name }));
 
+const rootServer: Server = { id: generateId(32), ip: "198.41.0.4" }; // a.root-servers.net
+
+const initialServers: Server[] = [rootServer];
+
+const initialZoneFiles: ZoneFile[] = [
+	{
+		id: generateId(32),
+		host: rootServer.id,
+		origin: ".",
+		records: [{ id: generateId(32), type: "A", name: "a.root-servers.net", value: rootServer.ip }],
+	},
+];
+
 export const useNameStore = create<NameStore>((set) => ({
 	names: initialNames,
 	addName: (name) =>
@@ -42,7 +55,7 @@ export const useNameStore = create<NameStore>((set) => ({
 }));
 
 export const useServerStore = create<ServerStore>((set) => ({
-	servers: [],
+	servers: initialServers,
 	addServer: (server) =>
 		set((state) => ({
 			servers: state.servers.concat({ ...server, id: generateId(32) }),
@@ -54,7 +67,7 @@ export const useServerStore = create<ServerStore>((set) => ({
 }));
 
 export const useZoneFileStore = create<ZoneFileStore>((set) => ({
-	zoneFiles: [],
+	zoneFiles: initialZoneFiles,
 	addZoneFile: (zoneFile) =>
 		set((state) => ({
 			zoneFiles: state.zoneFiles.concat({ ...zoneFile, id: generateId(32) }),

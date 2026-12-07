@@ -1,4 +1,4 @@
-import { useZoneFileStore } from "../store";
+import { useZoneFileStore } from "../stores/store";
 
 const recordTypes = ["A", "AAAA", "CNAME", "MX", "NS", "TXT"];
 

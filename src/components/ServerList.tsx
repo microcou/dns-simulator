@@ -1,4 +1,4 @@
-import { useServerStore } from "../store";
+import { useServerStore } from "../stores/store";
 
 
 export function ServerList() {

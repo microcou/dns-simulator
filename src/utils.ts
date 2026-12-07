@@ -19,3 +19,8 @@ export function unsafeHash(str: string): number {
 	}
 	return h >>> 0;
 }
+
+// Labels from the root downwards: "www.example.com." -> ["com", "example", "www"]
+export function fqdnToLabelsFromRoot(fqdn: string): string[] {
+	return fqdn.split(".").filter(Boolean).reverse();
+}
