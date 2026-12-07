@@ -2,12 +2,6 @@ import { create } from "zustand";
 import type { Name, Record, Server, ZoneFile } from "../model";
 import { generateId } from "../utils";
 
-interface NameStore {
-	names: Name[];
-	addName: (name: string) => void;
-	deleteName: (id: string) => void;
-}
-
 interface ServerStore {
 	servers: Server[];
 	addServer: (server: Omit<Server, "id">) => void;
@@ -27,32 +21,37 @@ interface ZoneFileStore {
 	) => void;
 }
 
-const initialNames = ["lorem", "ipsum", "dolor"].map((name) => ({ id: generateId(32), name }));
-
-const rootServer: Server = { id: generateId(32), ip: "198.41.0.4" }; // a.root-servers.net
-
-const initialServers: Server[] = [rootServer];
+const initialServers: Server[] = [
+	{ id: generateId(32), ip: "198.41.0.4" }, // a.root-servers.net
+	{ id: generateId(32), ip: "194.0.9.1" }, // d.nic.fr
+	{ id: generateId(32), ip: "193.51.172.10" }, // sdi.iut-valence.fr
+];
 
 const initialZoneFiles: ZoneFile[] = [
 	{
 		id: generateId(32),
-		host: rootServer.id,
-		origin: ".",
-		records: [{ id: generateId(32), type: "A", name: "a.root-servers.net", value: rootServer.ip }],
+		host: initialServers[0].id,
+		origin: "",
+		records: [
+			{ id: generateId(32), type: "A", name: "a.root-servers.net.", value: initialServers[0].ip },
+		],
+	},
+	{
+		id: generateId(32),
+		host: initialServers[0].id,
+		origin: "fr.",
+		records: [{ id: generateId(32), type: "A", name: "d.nic.fr.", value: initialServers[1].ip }],
+	},
+	{
+		id: generateId(32),
+		host: initialServers[2].id,
+		origin: "iut-valence.fr.",
+		records: [
+			{ id: generateId(32), type: "A", name: "sdi.iut-valence.fr.", value: initialServers[2].ip },
+			{ id: generateId(32), type: "A", name: "www.iut-valence.fr.", value: "195.83.24.194" },
+		],
 	},
 ];
-
-export const useNameStore = create<NameStore>((set) => ({
-	names: initialNames,
-	addName: (name) =>
-		set((state) => ({
-			names: state.names.concat({ id: generateId(32), name }),
-		})),
-	deleteName: (id) =>
-		set((state) => ({
-			names: state.names.filter((name) => name.id !== id),
-		})),
-}));
 
 export const useServerStore = create<ServerStore>((set) => ({
 	servers: initialServers,

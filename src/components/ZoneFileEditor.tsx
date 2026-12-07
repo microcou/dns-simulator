@@ -6,7 +6,7 @@ export function ZoneFileEditor() {
 
 	return (
 		<div>
-			<h2>Create a zone file</h2>
+			<h3>Create a zone file</h3>
 			<form
 				onSubmit={(event) => {
 					event.preventDefault();

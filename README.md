@@ -34,3 +34,9 @@ To start developing the DNS Simulator, follow these steps:
    npm run dev
    ```
 
+## Internals
+
+### Name tree computation
+
+The name tree is stored in a global zustand store.  
+The name tree is derived from the content of the zone files also stored in a global zustand store. The derivation function is `deriveNameTreeFromZoneFiles`.  

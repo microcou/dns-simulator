@@ -7,7 +7,7 @@ export function RecordEditor({ zoneFileId }: { zoneFileId: string }) {
 
 	return (
 		<div>
-			<h2>Create a record</h2>
+			<h4>Create a record</h4>
 			<form
 				onSubmit={(event) => {
 					event.preventDefault();

@@ -19,7 +19,7 @@ function sortChildren(children: NameTreeNode[]) {
 		// if (aNumChildren && !bNumChildren) return 1;
 		// if (!aNumChildren && bNumChildren) return -1;
 
-		return a.name.localeCompare(b.name);
+		return a.label.localeCompare(b.label);
 	});
 }
 
@@ -85,11 +85,11 @@ function DomainNameNode({
 	parentDomainName: string;
 }) {
 	const context = useContext(NameAsciiContext);
-	const name = node.name;
+	const name = node.label || ".";
 	const children = sortChildren(node.children ?? []);
 	const records = node.records ?? [];
 
-	const color = domainNameToColor((node.isZoneStart ? node.name : parentZone) + context.colorSeed);
+	const color = domainNameToColor((node.isZoneStart ? node.label : parentZone) + context.colorSeed);
 
 	const fullName = !parentDomainName
 		? "."
@@ -110,7 +110,7 @@ function DomainNameNode({
 				{context.showFullName ? fullName : name}
 
 				{context.showRecords && (
-					<span style={{ fontStyle: "italic", marginLeft: "1rem", color: "#555" }} >
+					<span style={{ fontStyle: "italic", marginLeft: "1rem" }} >
 						{records.map((record, index) => (
 							<span key={index} style={{ marginRight: "1rem" }}>
 								{record.type} {record.value}
@@ -124,10 +124,10 @@ function DomainNameNode({
 
 			{children.map((child) => (
 				<DomainNameNode
-					key={child.name}
+					key={child.label}
 					node={child}
 					level={level + 1}
-					parentZone={child.isZoneStart ? child.name : parentZone}
+					parentZone={child.isZoneStart ? child.label : parentZone}
 					parentDomainName={fullName}
 				/>
 			))}

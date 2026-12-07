@@ -11,7 +11,7 @@ export interface Name {
 export interface ZoneFile {
 	id: string;
 	host: string; // id of the host server
-	origin: string; // FQDN
+	origin: string; // FQDN from root
 	records: Array<Record>;
 }
 

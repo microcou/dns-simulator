@@ -5,7 +5,7 @@ export function ServerEditor() {
 
 	return (
 		<div>
-			<h2>Create a server</h2>
+			<h3>Create a server</h3>
 			<form
 				onSubmit={(event) => {
 					event.preventDefault();

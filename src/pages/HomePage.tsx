@@ -12,8 +12,8 @@ export function HomePage() {
 					<NameAsciiView />
 				</div>
 				<div className="home-layout__column">
-					<ServerView />
 					<ZoneFileView />
+					<ServerView />
 				</div>
 			</div>
 		</main>

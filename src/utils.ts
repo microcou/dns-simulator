@@ -20,7 +20,20 @@ export function unsafeHash(str: string): number {
 	return h >>> 0;
 }
 
-// Labels from the root downwards: "www.example.com." -> ["com", "example", "www"]
-export function fqdnToLabelsFromRoot(fqdn: string): string[] {
-	return fqdn.split(".").filter(Boolean).reverse();
+// Split and reverse from string to array of labels, not necessarily from the root.
+// "www.example.com" -> ["com", "example", "www"]
+// "www.example.com." -> ["", "com", "example", "www"]
+export function splitDomainName(fqdn: string): string[] {
+	if (fqdn == ".") {
+		return [""];
+	}
+	return fqdn.split(".").reverse();
+}
+
+export function isFqdn(str: string): boolean {
+	return str.endsWith(".");
+}
+
+export function isFqdnLabels(strArr: string[]): boolean {
+	return strArr[0] === "";
 }

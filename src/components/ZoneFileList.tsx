@@ -11,9 +11,9 @@ export function ZoneFileList() {
 	}
 
 	return (
-		<ul>
+		<>
 			{zoneFiles.map((zoneFile) => (<ZoneFileComp zoneFile={zoneFile} key={zoneFile.id} />))}
-		</ul>
+		</>
 	)
 }
 
@@ -21,8 +21,8 @@ function ZoneFileComp({ zoneFile }: { zoneFile: ZoneFile }) {
 	const deleteZoneFile = useZoneFileStore((state) => state.deleteZoneFile);
 
 	return (
-		<div style={{ border: "1px solid #ccc", padding: "10px", marginBottom: "10px" }}>
-			<strong>{zoneFile.origin}</strong>
+		<details style={{ border: "1px solid #ccc", padding: "10px", marginBottom: "10px" }}>
+			<summary>{zoneFile.origin || "."}</summary>
 			<div>
 				ID: {zoneFile.id}
 				<button type="button" onClick={() => deleteZoneFile(zoneFile.id)}>
@@ -31,6 +31,6 @@ function ZoneFileComp({ zoneFile }: { zoneFile: ZoneFile }) {
 			</div>
 			<RecordList zoneFile={zoneFile} />
 			<RecordEditor zoneFileId={zoneFile.id} />
-		</div>
+		</details>
 	);
 }
