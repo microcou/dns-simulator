@@ -192,24 +192,19 @@ function DomainNameNode({
 		>
 			<div style={{ fontWeight: node.isZoneStart ? "bold" : "normal" }}>
 				{context.showFullName ? fullName : name}
+
+				{context.showRecords && (
+					<span style={{ fontStyle: "italic", marginLeft: "1rem", color: "#555" }} >
+						{records.map((record, index) => (
+							<span key={index} style={{ marginRight: "1rem" }}>
+								{record.type} {record.value}
+							</span>
+						))}
+					</span>
+				)}
 			</div>
 
-			{context.showRecords && (
-				<div>
-					{records.map((record, index) => (
-						<div
-							key={index}
-							style={{
-								paddingLeft: 20,
-								fontStyle: "italic",
-								fontSize: "0.8em",
-							}}
-						>
-							{record.type} {record.value}
-						</div>
-					))}
-				</div>
-			)}
+
 
 			{children.map((child) => (
 				<DomainNameNode
